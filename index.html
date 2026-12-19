@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09091b">
+  <title>Котмос — звёздный экипаж</title>
+  <meta name="description" content="Марсик, Луна и Пиксель приглашают на борт. Познакомься с экипажем и исследуй три мира на объёмной карте полёта.">
+  <meta property="og:title" content="Котмос — звёздный экипаж">
+  <meta property="og:description" content="Один корабль, три кота и целая Вселенная за иллюминатором.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image" content="images/marsik.webp">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="preload" href="fonts/manrope-700.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="images/space.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="mark" viewBox="0 0 68 56">
+        <mask id="cut"><path fill="white" d="M0 0h68v56H0z"/>
+          <path d="M7 39C22 40 56 26 61 19" fill="none" stroke="black" stroke-width="10"/>
+          <g fill="black" transform="rotate(-10 32 25)"><ellipse cx="25" cy="23" rx="2.25" ry="3"/><ellipse cx="39" cy="23" rx="2.25" ry="3"/></g>
+        </mask>
+        <path mask="url(#cut)" fill="currentColor" d="M13 29Q11 18 14 5Q15 3 18 5L27 12Q32 11 37 12L47 5Q50 3 51 7Q53 16 53 28A20 20 0 0 1 13 29Z" transform="rotate(-7 32 27)"/>
+        <path d="M13 28C-25 55 81 25 57 16Q55 15 52 16" stroke="currentColor" stroke-width="3.3" fill="none" stroke-linecap="round"/>
+        <path d="M58 0Q59 6 65 7Q59 8 58 14Q57 8 51 7Q57 6 58 0" fill="currentColor"/>
+      </symbol>
+      <symbol id="paw" viewBox="0 0 28 28">
+        <g fill="currentColor">
+          <ellipse cx="9.5" cy="6.8" rx="3" ry="4.3" transform="rotate(-12 9.5 6.8)"/>
+          <ellipse cx="18.5" cy="6.8" rx="3" ry="4.3" transform="rotate(12 18.5 6.8)"/>
+          <ellipse cx="3.9" cy="13.8" rx="2.7" ry="3.7" transform="rotate(-26 3.9 13.8)"/>
+          <ellipse cx="24.1" cy="13.8" rx="2.7" ry="3.7" transform="rotate(26 24.1 13.8)"/>
+          <path d="M14 12.5c2.5 0 4 1.8 6.9 5.3 2.6 3.2 1.8 7.6-2.2 7.6-1.6 0-3.1-1-4.7-1s-3.1 1-4.7 1c-4 0-4.8-4.4-2.2-7.6C10 14.3 11.5 12.5 14 12.5Z"/>
+        </g>
+      </symbol>
+      <symbol id="wings" viewBox="0 0 44 24">
+        <path fill="currentColor" d="M22 1.7l3 6.2 6.9.9-5 4.8 1.2 6.9-6.1-3.2-6.1 3.2 1.2-6.9-5-4.8 6.9-.9zM0 5.6h12l-2.6 3H3zm4.8 5h5.7l2.7 2.9H7.6zm5 5h4.5l-.6 2.9h-1zm34.2-10H32l2.6 3H41zm-4.8 5h-5.7l-2.7 2.9h5.6zm-5 5h-4.5l.6 2.9h1z"/>
+      </symbol>
+      <symbol id="orbit" viewBox="0 0 24 24">
+        <g stroke="currentColor" stroke-width="1.7" fill="none"><circle cx="12" cy="12" r="7.5"/><path d="M4.6 12c-8 9.9 9.4 4 15.4-1.3 4.5-4 2.3-5.8-2.2-4.2"/></g>
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <div id="flight" data-scene="0" data-view="crew">
+    <div class="cosmos" aria-hidden="true">
+      <div class="nebula"></div>
+      <div class="aura"></div>
+      <canvas id="stars"></canvas>
+      <div class="satellite"></div>
+      <div class="rocks">
+        <i class="stone rock-a"></i><i class="stone rock-b"></i><i class="stone rock-c"></i>
+        <i class="stone rock-d"></i><i class="stone rock-e"></i>
+      </div>
+      <canvas id="world"></canvas>
+      <div class="shade"></div>
+    </div>
+
+    <header>
+      <a class="brand" href="#crew" aria-label="Котмос, к началу">
+        <svg aria-hidden="true"><use href="#mark"/></svg>Котмос
+      </a>
+      <nav class="tabs" aria-label="Разделы сайта">
+        <button data-go="crew" aria-current="page">Экипаж</button>
+        <button data-go="map">Карта полёта</button>
+        <button data-go="info">О проекте</button>
+      </nav>
+      <div class="tools">
+        <button id="sound" aria-label="Включить звук" aria-pressed="false" class="glass">
+          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span id="sound-label">Звук выкл</span>
+        </button>
+        <button class="glass round" id="menu-button" aria-label="Открыть меню" aria-haspopup="dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h18M3 15h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div id="actor">
+        <div class="drift">
+          <div class="suit current"><img src="images/marsik.webp" srcset="images/marsik-sm.webp 740w, images/marsik.webp 1254w" sizes="(max-width: 760px) 87vw, 48vw" width="1254" height="1254" alt="Рыжий Марсик в скафандре тянет лапу" fetchpriority="high" draggable="false"></div>
+          <div class="suit" aria-hidden="true"><img src="images/luna.webp" srcset="images/luna-sm.webp 740w, images/luna.webp 1254w" sizes="(max-width: 760px) 87vw, 48vw" width="1254" height="1254" alt="Белая Луна в скафандре с фиолетовой отделкой" fetchpriority="low" draggable="false"></div>
+          <div class="suit" aria-hidden="true"><img src="images/pixel.webp" srcset="images/pixel-sm.webp 740w, images/pixel.webp 1254w" sizes="(max-width: 760px) 87vw, 48vw" width="1254" height="1254" alt="Чёрно-белый Пиксель летит в невесомости" fetchpriority="low" draggable="false"></div>
+        </div>
+      </div>
+      <div id="globe-touch" hidden role="group" tabindex="0" aria-label="Вращение планеты. Используй мышь, касание или клавиши со стрелками.">
+        <span class="hint"><svg viewBox="0 0 28 24" fill="none" aria-hidden="true"><path d="M6 10c-6 2-6 6 6 6s16-4 10-6M6 15a9 9 0 1 1 16 0M8 18q6 6 12 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Вращай планету</span>
+      </div>
+      <div class="story">
+        <div class="intro" aria-live="polite" aria-atomic="true">
+          <div class="eyebrow"><svg aria-hidden="true"><use href="#wings"/></svg><span id="rank">Капитан экипажа</span></div>
+          <h1>Марсик</h1>
+          <p id="lead">Уверен, что Марс — это огромный клубок пряжи. Летит туда, чтобы проверить.</p>
+        </div>
+        <button id="primary" class="cta"><svg aria-hidden="true"><use href="#paw"/></svg><span>Познакомиться</span></button>
+      </div>
+    </main>
+
+    <footer aria-label="Навигация по экипажу">
+      <div class="paging">
+        <button class="glass round" id="prev" aria-label="Предыдущий герой"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+        <button class="glass round" id="next" aria-label="Следующий герой"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+        <div class="progress" aria-hidden="true"><b id="number">01</b><span><i></i></span>03</div>
+      </div>
+      <div id="chooser" aria-label="Выбрать героя" role="group">
+        <button class="porthole" aria-label="Марсик" aria-pressed="true" data-id="0"><span><img src="images/marsik-sm.webp" alt="" draggable="false"></span></button>
+        <button class="porthole" aria-label="Луна" aria-pressed="false" data-id="1"><span><img src="images/luna-sm.webp" alt="" draggable="false"></span></button>
+        <button class="porthole" aria-label="Пиксель" aria-pressed="false" data-id="2"><span><img src="images/pixel-sm.webp" alt="" draggable="false"></span></button>
+      </div>
+    </footer>
+  </div>
+
+  <dialog id="panel" aria-labelledby="panel-title">
+    <button class="round glass dismiss" aria-label="Закрыть" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="panel-art" aria-hidden="true"></div>
+    <div class="panel-body">
+      <div class="eyebrow"><svg aria-hidden="true"><use href="#wings"/></svg><span></span></div>
+      <h2 id="panel-title"></h2>
+      <div id="content"></div>
+      <button class="cta" id="panel-action"><svg aria-hidden="true"><use href="#orbit"/></svg><span></span></button>
+    </div>
+  </dialog>
+  <dialog id="menu" aria-label="Меню">
+    <button class="round glass dismiss" aria-label="Закрыть" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <nav aria-label="Разделы сайта">
+      <button data-go="crew" aria-current="page">Экипаж</button>
+      <button data-go="map">Карта полёта</button>
+      <button data-go="info">О проекте</button>
+    </nav>
+  </dialog>
+</body>
+</html>
